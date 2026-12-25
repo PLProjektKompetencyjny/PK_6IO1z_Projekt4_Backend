@@ -1,7 +1,7 @@
 import datetime
 from os import path, remove
 
-import docxtpl
+import docform
 import subprocess
 import re
 
@@ -21,7 +21,7 @@ def convertDocxToPdf(docx_file_path: str, destination_path: str, timeout=None):
 
 
 def generate(generatorObject: InvoiceGenerator):
-    invoice_file_obj = docxtpl.DocxTemplate(generatorObject.template_path)
+    invoice_file_obj = docform.DocxTemplate(generatorObject.template_path)
     invoice_file_obj.render(generatorObject.get_invoice_data())
     now = datetime.datetime.now()
     docx_file = f"{generatorObject.get_invoice_id()}_{generatorObject.get_invoice_date()}_invoice_{now.hour}_{now.minute}_{now.second}.docx"
